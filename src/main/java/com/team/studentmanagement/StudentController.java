@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/students")
@@ -28,6 +29,20 @@ public class StudentController {
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
+
+@GetMapping("/search")
+public List<Student> searchStudentsByName(@RequestParam String name) {
+
+    if (name == null || name.isBlank()) {
+        throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Student name is required"
+        );
+    }
+
+    return studentRepository.findByNameContainingIgnoreCase(name);
+}
+
 
     @GetMapping("/{id}")
     public Student getStudentById(@PathVariable Long id) {
