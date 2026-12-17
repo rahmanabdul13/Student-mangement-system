@@ -1,0 +1,4 @@
+com\team\studentmanagement\StudentManagementApplication.class
+com\team\studentmanagement\Student.class
+com\team\studentmanagement\StudentRepository.class
+com\team\studentmanagement\StudentController.class
